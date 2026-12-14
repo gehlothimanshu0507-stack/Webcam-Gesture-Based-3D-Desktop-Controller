@@ -49,7 +49,43 @@ Powered by **Python, OpenCV, and Google MediaPipe**, the system tracks 21 hand l
 - **PyAutoGUI:** [PyAutoGUI Documentation](https://pyautogui.readthedocs.io/en/latest/)
 
 ## Deliverables
-
 - Working webcam-based gesture controller with 3–4 stable gestures using Python, OpenCV, and MediaPipe.
 - Interactive 3D scene (Three.js/Unity) or desktop controller supporting gesture-based interaction.
 - Clean GitHub repository with `README.md`, short project notes (tools used, challenges faced, and what you learned), and a 2-minute demo video showing the hand movements and corresponding screen interactions.
+- Webcam Gesture-Based 3D Controller: Implementation Plan
+  
+**Goal**
+Control a 3D object in the browser with hand gestures captured by a laptop webcam.
+
+**Approach**
+Webcam → OpenCV → MediaPipe Hand Landmarker → Gesture rules → WebSocket → Three.js scene
+Python handles tracking and gesture recognition. It sends the gesture name and hand position to a Three.js page, which updates the 3D object.
+
+**Planned Gestures**
+**Gesture 	        Detection idea            	                              Action**
+Pinch	        Thumb tip close to index tip, relative to palm size	       Grab and move
+Open Palm	    All fingers extended	                                     Release / idle
+Pointing	    Only index finger extended	                               Rotate
+Peace Sign	  Index and middle fingers extended	                         Scale (move hand up or down)
+
+To reduce flicker, a gesture must stay the same for several frames before it triggers. Hand position will also be smoothed.
+
+**Roadmap**
+ Week 1: Webcam feed and 21-landmark overlay at about 30 FPS
+ Week 2: Recognition of the 4 gestures with smoothing and debouncing
+ Week 3: WebSocket connection and Three.js interaction
+ Week 4: HUD, sensitivity tuning, lighting tests and demo video
+
+**Implementation Resources**
+**Resource                                      	Used for                                       	Week**
+MediaPipe                      Hand Landmarker	Hand tracking and landmarks for gestures	      1–2
+freeCodeCamp OpenCV Tutorial	 Webcam input, drawing and HUD	                                  1, 4
+Three.js Fundamentals	         3D scene and object control	                                    3
+Python WebSockets	             Sending gestures to the browser	                                3
+PyAutoGUI                    	 Desktop controls (stretch goal)	                                After 3
+
+**Tech Stack**
+Python, OpenCV, MediaPipe, websockets, Three.js
+
+**Stretch Goal**
+Desktop controls using PyAutoGUI.
