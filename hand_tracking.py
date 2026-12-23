@@ -1,4 +1,4 @@
-"""Week 1: webcam + MediaPipe Hand Landmarker with live skeleton overlay.
+"""Webcam + MediaPipe Hand Landmarker with skeleton overlay and gesture name.
 
 Press 'q' in the video window to quit.
 """
@@ -10,6 +10,8 @@ import cv2
 import mediapipe as mp
 from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision
+
+from gestures import classify_gesture
 
 MODEL_PATH = "hand_landmarker.task"
 MODEL_URL = (
@@ -72,9 +74,11 @@ def main():
             timestamp_ms = int(time.time() * 1000)
             result = landmarker.detect_for_video(mp_image, timestamp_ms)
 
+            gesture = "None"
             if result.hand_landmarks:
-                for hand in result.hand_landmarks:
-                    draw_hand(frame, hand)
+                hand = result.hand_landmarks[0]
+                draw_hand(frame, hand)
+                gesture = classify_gesture(hand)
                 status = "Hand: detected"
             else:
                 status = "Hand: not detected"
@@ -87,6 +91,8 @@ def main():
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 0), 2)
             cv2.putText(frame, status, (10, 60),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 0), 2)
+            cv2.putText(frame, f"Gesture: {gesture}", (10, 90),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 200, 255), 2)
 
             cv2.imshow("Hand Tracking", frame)
             if cv2.waitKey(1) & 0xFF == ord("q"):
